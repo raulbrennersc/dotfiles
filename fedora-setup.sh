@@ -56,8 +56,8 @@ sudo dnf install -y --skip-unavailable \
   gnome-tweaks dconf-editor qt6ct qt6-qtdeclarative \
   papirus-icon-theme adwaita-icon-theme adw-gtk3-theme \
   jetbrains-mono-fonts-all google-noto-sans-cjk-fonts google-noto-color-emoji-fonts \
-  cargo rust lua-language-server \
-  fuse fuse-libs xorg-x11-server-utils \
+  cargo rust \
+  fuse fuse-libs xhost \
   pipx python3-pip \
   wezterm \
   mesa-vulkan-drivers mesa-vulkan-drivers.i686 \
@@ -113,6 +113,25 @@ curl -s https://ohmyposh.dev/install.sh | bash -s -- -d "$HOME/.local/bin" || wa
 
 # stylua (Lua formatter) via cargo.
 "$HOME/.cargo/bin/cargo" install stylua 2>/dev/null || cargo install stylua || warn "stylua install failed."
+
+# lua-language-server (not packaged for Fedora; upstream prebuilt binary).
+LLS_URL="$(curl -fsSL https://api.github.com/repos/LuaLS/lua-language-server/releases/latest \
+  | jq -r '.assets[] | select(.name|endswith("linux-x64.tar.gz")) | .browser_download_url')"
+if [[ -n "${LLS_URL:-}" ]]; then
+  tmp="$(mktemp -d)"
+  if curl -fsSL -o "$tmp/lls.tar.gz" "$LLS_URL"; then
+    rm -rf "$HOME/.local/share/lua-language-server"
+    mkdir -p "$HOME/.local/share/lua-language-server"
+    tar -xzf "$tmp/lls.tar.gz" -C "$HOME/.local/share/lua-language-server"
+    ln -sfn "$HOME/.local/share/lua-language-server/bin/lua-language-server" \
+      "$HOME/.local/bin/lua-language-server"
+  else
+    warn "lua-language-server download failed."
+  fi
+  rm -rf "$tmp"
+else
+  warn "lua-language-server release lookup failed."
+fi
 
 # JetBrains Mono Nerd Font.
 if ! fc-list | grep -qi "JetBrainsMono Nerd"; then

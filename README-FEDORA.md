@@ -21,13 +21,14 @@ Re-running is safe — every step is idempotent.
 - **Repos:** RPM Fusion (free + nonfree), full Flathub (user), Docker CE, wezterm COPR.
 - **Packages (dnf):** terminals/CLI (neovim, tmux, fzf, ripgrep, fd, fastfetch, cava,
   wezterm, ghostty…), GNOME tools + themes (gnome-tweaks, adw-gtk3, Papirus, fonts),
-  dev (docker, docker-compose, rust/cargo, lua-language-server, sqlite), hardware
+  dev (docker, docker-compose, rust/cargo, sqlite), hardware
   (ddcutil, solaar, playerctl), apps (firefox, chromium, vlc, qbittorrent, libreoffice),
   gaming (steam, steam-devices, gamemode, mangohud + 32-bit Vulkan).
 - **Flatpaks:** Spotify, Discord, DBeaver, Bruno, Planify, gpu-screen-recorder,
   ProtonUp-Qt, Heroic Games Launcher.
-- **Not in repos:** Claude Code (official installer), oh-my-posh, stylua, JetBrains
-  Mono Nerd Font, latest GE-Proton.
+- **Not in repos:** Claude Code (official installer), oh-my-posh, stylua,
+  lua-language-server (upstream prebuilt), JetBrains Mono Nerd Font, latest GE-Proton.
+  `ghostty` comes from the `scottames/ghostty` COPR (not in Fedora proper).
 - **System:** groups (docker/i2c/input/dialout), i2c-dev + uinput modules, udev rules
   (ddcutil, Solaar, VIA/Vial), systemd-resolved with DNS-over-TLS + DNSSEC (Cloudflare),
   Docker + sshd enabled, timezone.
