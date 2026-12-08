@@ -16,6 +16,20 @@ cd ~/dotfiles && git checkout fedora-workstation
 
 Re-running is safe — every step is idempotent.
 
+## Desktop environment (GNOME vs KDE)
+
+All GNOME-specific setup (gnome-tweaks/dconf-editor, removing unused GNOME apps,
+shell extensions, and the full dconf of keybindings/theme/workspaces) lives in
+**`fedora-gnome.sh`**, which the main script pulls in via:
+
+```sh
+source "$SCRIPT_DIR/fedora-gnome.sh"
+```
+
+On **Fedora KDE** (or any non-GNOME spin), comment out that one line in
+`fedora-setup.sh`. Everything else (packages, gaming, dev tools, dotfiles,
+services) is desktop-agnostic. `fedora-gnome.sh` can also be run on its own.
+
 ## What it does
 
 - **Repos:** RPM Fusion (free + nonfree), full Flathub (user), Docker CE, wezterm COPR.
