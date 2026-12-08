@@ -230,7 +230,8 @@ cat >> "$HOME/.bashrc" <<EOF
 source "$CONFIGS/bashrc"
 export PATH="\$HOME/.local/bin:\$HOME/.local/bin/scripts:\$HOME/.cargo/bin:\$PATH"
 export EDITOR=nvim
-export QT_QPA_PLATFORMTHEME=qt6ct
+# Uncomment to force qt6ct theming for Qt apps (leave off on KDE Plasma).
+#export QT_QPA_PLATFORMTHEME=qt6ct
 export QS_ICON_THEME=Papirus-Dark
 command -v oh-my-posh >/dev/null && eval "\$(oh-my-posh init bash --config '$CONFIGS/oh-my-posh/custom.omp.toml')"
 # <<< dotfiles setup <<<
@@ -240,7 +241,8 @@ EOF
 mkdir -p "$HOME/.config/environment.d"
 cat > "$HOME/.config/environment.d/10-dotfiles.conf" <<'EOF'
 EDITOR=nvim
-QT_QPA_PLATFORMTHEME=qt6ct
+# Uncomment to force qt6ct theming for Qt apps (leave off on KDE Plasma).
+#QT_QPA_PLATFORMTHEME=qt6ct
 QS_ICON_THEME=Papirus-Dark
 MANGOHUD=1
 EOF
