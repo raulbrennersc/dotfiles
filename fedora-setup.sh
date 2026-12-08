@@ -230,8 +230,7 @@ cat >> "$HOME/.bashrc" <<EOF
 source "$CONFIGS/bashrc"
 export PATH="\$HOME/.local/bin:\$HOME/.local/bin/scripts:\$HOME/.cargo/bin:\$PATH"
 export EDITOR=nvim
-# Uncomment to force qt6ct theming for Qt apps (leave off on KDE Plasma).
-#export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_QPA_PLATFORMTHEME=qt6ct
 export QS_ICON_THEME=Papirus-Dark
 command -v oh-my-posh >/dev/null && eval "\$(oh-my-posh init bash --config '$CONFIGS/oh-my-posh/custom.omp.toml')"
 # <<< dotfiles setup <<<
@@ -241,8 +240,7 @@ EOF
 mkdir -p "$HOME/.config/environment.d"
 cat > "$HOME/.config/environment.d/10-dotfiles.conf" <<'EOF'
 EDITOR=nvim
-# Uncomment to force qt6ct theming for Qt apps (leave off on KDE Plasma).
-#QT_QPA_PLATFORMTHEME=qt6ct
+QT_QPA_PLATFORMTHEME=qt6ct
 QS_ICON_THEME=Papirus-Dark
 MANGOHUD=1
 EOF
@@ -321,8 +319,8 @@ systemctl --user enable xhost-local.service 2>/dev/null || true
 
 # -----------------------------------------------------------------------------
 # Desktop-environment-specific setup. The GNOME bits live in fedora-gnome.sh.
-# On Fedora KDE (or any non-GNOME spin), comment out the next line.
-source "$SCRIPT_DIR/fedora-gnome.sh"
+# Disabled by default (assume KDE / non-GNOME). Uncomment the next line for GNOME.
+#source "$SCRIPT_DIR/fedora-gnome.sh"
 
 # -----------------------------------------------------------------------------
 info "Optional: /mnt/media mount (only if a disk labelled 'media' exists)"

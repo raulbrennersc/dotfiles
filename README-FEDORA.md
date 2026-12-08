@@ -20,15 +20,16 @@ Re-running is safe — every step is idempotent.
 
 All GNOME-specific setup (gnome-tweaks/dconf-editor, removing unused GNOME apps,
 shell extensions, and the full dconf of keybindings/theme/workspaces) lives in
-**`fedora-gnome.sh`**, which the main script pulls in via:
+**`fedora-gnome.sh`**. It is **disabled by default** (assumes KDE / non-GNOME) —
+the main script has the source line commented out:
 
 ```sh
-source "$SCRIPT_DIR/fedora-gnome.sh"
+#source "$SCRIPT_DIR/fedora-gnome.sh"
 ```
 
-On **Fedora KDE** (or any non-GNOME spin), comment out that one line in
-`fedora-setup.sh`. Everything else (packages, gaming, dev tools, dotfiles,
-services) is desktop-agnostic. `fedora-gnome.sh` can also be run on its own.
+On **GNOME**, uncomment that one line in `fedora-setup.sh`. Everything else
+(packages, gaming, dev tools, dotfiles, services) is desktop-agnostic.
+`fedora-gnome.sh` can also be run on its own.
 
 ## What it does
 
